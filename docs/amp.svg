@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="448" viewBox="0 0 760 448" role="img">
+<rect width="760" height="448" fill="#0d1117" rx="10"/>
+<text x="28" y="36" font-size="16" fill="#e4e9f0" text-anchor="start" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Antimicrobial peptide — PR-AUC on held-out peptides</text>
+<text x="28" y="58" font-size="11.5" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">amp_esm_20261216T005443Z · 17,032 peptides · 12,205 clusters · 50/50 class balance</text>
+<line x1="250.0" y1="88" x2="250.0" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="250.0" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.0</text>
+<line x1="291.8" y1="88" x2="291.8" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="291.8" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.1</text>
+<line x1="333.6" y1="88" x2="333.6" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="333.6" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.2</text>
+<line x1="375.4" y1="88" x2="375.4" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="375.40000000000003" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.3</text>
+<line x1="417.2" y1="88" x2="417.2" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="417.20000000000005" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.4</text>
+<line x1="459.0" y1="88" x2="459.0" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="459.0" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.5</text>
+<line x1="500.8" y1="88" x2="500.8" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="500.80000000000007" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.6</text>
+<line x1="542.6" y1="88" x2="542.6" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="542.6" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.7</text>
+<line x1="584.4" y1="88" x2="584.4" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="584.4000000000001" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.8</text>
+<line x1="626.2" y1="88" x2="626.2" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="626.2" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.9</text>
+<line x1="668.0" y1="88" x2="668.0" y2="360" stroke="#222c3a" stroke-width="1"/>
+<text x="668.0" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">1.0</text>
+<rect x="250" y="104" width="403.9" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="110" width="399.2" height="20" fill="#e8b457" rx="3"/>
+<text x="236" y="124.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">MLP · descriptors</text>
+<text x="663.8716" y="124.0" font-size="12" fill="#e8b457" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.9550</text>
+<rect x="250" y="158" width="404.8" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="164" width="398.4" height="20" fill="#e8b457" rx="3"/>
+<text x="236" y="178.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">HistGradientBoosting · descriptors</text>
+<text x="664.8330000000001" y="178.0" font-size="12" fill="#e8b457" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.9530</text>
+<rect x="250" y="212" width="402.2" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="218" width="397.0" height="20" fill="#4ddbc4" rx="3"/>
+<text x="236" y="232.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">MLP · ESM-2 650M</text>
+<text x="662.1996" y="232.0" font-size="12" fill="#4ddbc4" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.9497</text>
+<rect x="250" y="266" width="397.9" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="272" width="392.0" height="20" fill="#4ddbc4" rx="3"/>
+<text x="236" y="286.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Logistic · ESM-2 650M</text>
+<text x="657.8524" y="286.0" font-size="12" fill="#4ddbc4" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.9378</text>
+<rect x="250" y="320" width="389.7" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="326" width="379.6" height="20" fill="#e8b457" rx="3"/>
+<text x="236" y="340.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Logistic · descriptors</text>
+<text x="649.7014" y="340.0" font-size="12" fill="#e8b457" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.9081</text>
+<rect x="250" y="377" width="22" height="10" fill="#3a4756" rx="2"/>
+<text x="280" y="386" font-size="11" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">random split</text>
+<rect x="376" y="378" width="22" height="8" fill="#4ddbc4" rx="2"/>
+<text x="406" y="386" font-size="11" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">cluster split (held out at 30% identity)</text>
+<text x="28" y="410" font-size="11" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Here the descriptors WIN. The same embeddings that helped above cost 0.005 PR-AUC.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="394" viewBox="0 0 760 394" role="img">
+<rect width="760" height="394" fill="#0d1117" rx="10"/>
+<text x="28" y="36" font-size="16" fill="#e4e9f0" text-anchor="start" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Thermostability — Spearman rho on held-out melting temperature</text>
+<text x="28" y="58" font-size="11.5" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">thermo_esm650_20261216T004955Z · 20,970 proteins · 14,794 clusters · model chosen on validation</text>
+<line x1="250.0" y1="88" x2="250.0" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="250.0" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.0</text>
+<line x1="309.7" y1="88" x2="309.7" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="309.7142857142857" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.1</text>
+<line x1="369.4" y1="88" x2="369.4" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="369.42857142857144" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.2</text>
+<line x1="429.1" y1="88" x2="429.1" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="429.14285714285717" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.3</text>
+<line x1="488.9" y1="88" x2="488.9" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="488.8571428571429" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.4</text>
+<line x1="548.6" y1="88" x2="548.6" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="548.5714285714286" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.5</text>
+<line x1="608.3" y1="88" x2="608.3" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="608.2857142857143" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.6</text>
+<line x1="668.0" y1="88" x2="668.0" y2="306" stroke="#222c3a" stroke-width="1"/>
+<text x="668.0000000000001" y="80" font-size="10" fill="#8b97a8" text-anchor="middle" font-weight="400" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.7</text>
+<rect x="250" y="104" width="354.2" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="110" width="368.4" height="20" fill="#4ddbc4" rx="3"/>
+<text x="236" y="124.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">Ridge · ESM-2 650M</text>
+<text x="628.3774285714286" y="124.0" font-size="12" fill="#4ddbc4" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.6169</text>
+<rect x="250" y="158" width="363.1" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="164" width="353.0" height="20" fill="#4ddbc4" rx="3"/>
+<text x="236" y="178.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">MLP · ESM-2 650M</text>
+<text x="623.1225714285715" y="178.0" font-size="12" fill="#4ddbc4" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.5911</text>
+<rect x="250" y="212" width="276.4" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="218" width="268.7" height="20" fill="#e8b457" rx="3"/>
+<text x="236" y="232.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">HistGradientBoosting · descriptors</text>
+<text x="536.3577142857143" y="232.0" font-size="12" fill="#e8b457" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.4499</text>
+<rect x="250" y="266" width="0.0" height="32" fill="#3a4756" rx="3"/>
+<rect x="250" y="272" width="0.0" height="20" fill="#3a4756" rx="3"/>
+<text x="236" y="286.0" font-size="12" fill="#e4e9f0" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">predict train mean</text>
+<text x="260.0" y="286.0" font-size="12" fill="#3a4756" text-anchor="start" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">0.0000</text>
+<rect x="250" y="323" width="22" height="10" fill="#3a4756" rx="2"/>
+<text x="280" y="332" font-size="11" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">random split</text>
+<rect x="376" y="324" width="22" height="8" fill="#4ddbc4" rx="2"/>
+<text x="406" y="332" font-size="11" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">cluster split (held out at 30% identity)</text>
+<text x="28" y="356" font-size="11" fill="#8b97a8" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">ESM-2 650M is worth +0.167 rho over hand-computed descriptors here.</text>
+</svg>
