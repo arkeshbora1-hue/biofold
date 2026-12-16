@@ -1,0 +1,43 @@
+# Publish web/ to GitHub Pages.
+#
+# The site is the front end only. It is fully usable without a server for
+# everything that is a closed-form function of the sequence -- descriptors,
+# filter ranges, the residue ribbon, the structure explorer, and the model-card
+# tables read from web/fixtures/model_cards.json.
+#
+# It cannot reach the prediction API: that runs on 127.0.0.1 and a page served
+# over https may not call http on localhost (mixed content). The page detects
+# this and says "API offline -- descriptors only" rather than inventing numbers.
+# To get live Tm and AMP probabilities, clone the repo and run the service.
+name: Deploy front end to Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish; queue at most one behind it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4
