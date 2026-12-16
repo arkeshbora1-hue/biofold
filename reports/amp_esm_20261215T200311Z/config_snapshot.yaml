@@ -1,0 +1,30 @@
+name: amp_esm
+tag: esm
+seed: 0
+deterministic: true
+data:
+  neg_ratio: 1.0
+split:
+  identity: 0.3
+  backend: auto
+  kmer_k: 3
+  kmer_threshold: 0.2
+features:
+  esm:
+    enabled: true
+    model: facebook/esm2_t33_650M_UR50D
+    pooling: mean
+    batch_size: 32
+    device: auto
+generation:
+  pop_size: 300
+  generations: 40
+  length_range:
+  - 12
+  - 45
+  filter_top_n: 400
+  vae:
+    enabled: true
+    epochs: 120
+    n_samples: 600
+    max_len: 48

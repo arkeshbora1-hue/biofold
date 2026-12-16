@@ -1,0 +1,239 @@
+{
+  "run_id": "thermo_desc_20261215T191558Z",
+  "config": {
+    "name": "descriptors",
+    "tag": "desc",
+    "seed": 0,
+    "data": {
+      "max_len": 1024,
+      "max_rows": 0,
+      "cpu_max_rows": 4000
+    },
+    "split": {
+      "identity": 0.3,
+      "backend": "auto",
+      "kmer_k": 3,
+      "kmer_threshold": 0.5,
+      "frac": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "features": {
+      "dipeptides": true,
+      "esm": {
+        "enabled": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "timestamp_utc": "2026-12-15T19:15:58.603865+00:00",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": null,
+    "transformers": null,
+    "Bio": "1.88",
+    "cuda_available": false,
+    "git_commit": null
+  },
+  "scale_label": null,
+  "provenance": {
+    "device": {
+      "torch": null,
+      "cuda": false,
+      "note": "torch not installed; ESM features unavailable"
+    },
+    "meltome": {
+      "source_url": "https://huggingface.co/datasets/hazemessam/meltome/resolve/main/mixed_split.csv",
+      "license": "AFL-3.0",
+      "citation": "Jarzab et al., Nature Methods 2020 (Meltome Atlas); Dallago et al., NeurIPS D&B 2021 (FLIP).",
+      "rows_downloaded": 27951,
+      "filters": [
+        {
+          "reason": "sequence contains non-standard residues (X/B/Z/U/O or empty)",
+          "rows_removed": 85
+        },
+        {
+          "reason": "sequence longer than 1024 residues",
+          "rows_removed": 2884
+        },
+        {
+          "reason": "duplicate sequences collapsed by mean Tm",
+          "rows_removed": 4012
+        }
+      ],
+      "rows_final": 20970,
+      "tm_mean_c": 51.526,
+      "tm_std_c": 10.983,
+      "tm_min_c": 27.58,
+      "tm_max_c": 98.994,
+      "length_median": 369,
+      "length_max": 1024
+    },
+    "split": {
+      "backend_requested": "auto",
+      "backend_used": "kmer-jaccard",
+      "identity_threshold": 0.3,
+      "coverage": 0.8,
+      "n_sequences": 3000,
+      "identity_is_approximate": true,
+      "kmer_k": 3,
+      "kmer_jaccard_threshold": 0.5,
+      "warning": "k-mer Jaccard clustering (k=3, J>=0.5) is NOT sequence identity. Clusters approximate a 30% identity cut and deliberately over-merge. Install MMseqs2 for exact identity.",
+      "n_clusters": 2991,
+      "largest_cluster": 2,
+      "singleton_clusters": 2982,
+      "mean_cluster_size": 1.003,
+      "split_sizes_cluster": {
+        "train": 2400,
+        "test": 300,
+        "val": 300
+      },
+      "split_sizes_random": {
+        "train": 2400,
+        "val": 300,
+        "test": 300
+      },
+      "cluster_leakage_check": {
+        "clusters_spanning_multiple_cluster_splits": 0,
+        "must_be_zero": true,
+        "clusters_shattered_by_random_split": 5,
+        "interpretation": "The first number must be 0. The second counts clusters the random split spread across train and test -- every one of those is a route for a near-duplicate of a test sequence to sit in training."
+      }
+    },
+    "descriptors": {
+      "shape": [
+        3000,
+        436
+      ],
+      "dipeptides": true
+    }
+  },
+  "results": {
+    "by_split": {
+      "cluster": {
+        "gbm_descriptors": {
+          "model": "HistGradientBoostingRegressor(descriptors)",
+          "val": {
+            "n": 300,
+            "constant_prediction": false,
+            "spearman_rho": 0.3754,
+            "spearman_p": 1.7977806267419856e-11,
+            "pearson_r": 0.5975,
+            "rmse": 8.6603,
+            "mae": 6.5069,
+            "r2": 0.3547,
+            "target_std": 10.7812,
+            "baseline_rmse_predict_mean": 10.7812
+          },
+          "test": {
+            "n": 300,
+            "constant_prediction": false,
+            "spearman_rho": 0.3129,
+            "spearman_p": 3.073891706106523e-08,
+            "pearson_r": 0.6385,
+            "rmse": 8.1155,
+            "mae": 6.0372,
+            "r2": 0.4054,
+            "target_std": 10.5245,
+            "baseline_rmse_predict_mean": 10.5245
+          }
+        },
+        "baseline_predict_train_mean": {
+          "model": "predict train mean",
+          "test": {
+            "n": 300,
+            "constant_prediction": false,
+            "spearman_rho": NaN,
+            "spearman_p": NaN,
+            "pearson_r": NaN,
+            "rmse": 10.5256,
+            "mae": 7.0213,
+            "r2": -0.0002,
+            "target_std": 10.5245,
+            "baseline_rmse_predict_mean": 10.5245
+          }
+        },
+        "_split_sizes": {
+          "train": 2400,
+          "val": 300,
+          "test": 300
+        }
+      },
+      "random": {
+        "gbm_descriptors": {
+          "model": "HistGradientBoostingRegressor(descriptors)",
+          "val": {
+            "n": 300,
+            "constant_prediction": false,
+            "spearman_rho": 0.3906,
+            "spearman_p": 2.253056188926664e-12,
+            "pearson_r": 0.6646,
+            "rmse": 8.0891,
+            "mae": 6.3133,
+            "r2": 0.4395,
+            "target_std": 10.8042,
+            "baseline_rmse_predict_mean": 10.8042
+          },
+          "test": {
+            "n": 300,
+            "constant_prediction": false,
+            "spearman_rho": 0.4,
+            "spearman_p": 5.903130033440773e-13,
+            "pearson_r": 0.6194,
+            "rmse": 8.8715,
+            "mae": 6.6278,
+            "r2": 0.3809,
+            "target_std": 11.2754,
+            "baseline_rmse_predict_mean": 11.2754
+          }
+        },
+        "baseline_predict_train_mean": {
+          "model": "predict train mean",
+          "test": {
+            "n": 300,
+            "constant_prediction": true,
+            "spearman_rho": 0.0,
+            "spearman_p": 0.0,
+            "pearson_r": 0.0,
+            "rmse": 11.3097,
+            "mae": 7.6685,
+            "r2": -0.0061,
+            "target_std": 11.2754,
+            "baseline_rmse_predict_mean": 11.2754
+          }
+        },
+        "_split_sizes": {
+          "train": 2400,
+          "val": 300,
+          "test": 300
+        }
+      }
+    },
+    "leakage_gap": {
+      "gbm_descriptors": {
+        "available": true,
+        "metric": "spearman_rho",
+        "cluster_split": 0.3129,
+        "random_split": 0.4,
+        "gap": 0.0871,
+        "interpretation": "The random-split score is inflated by near-duplicate sequences shared between train and test. The cluster-split score is the one to quote."
+      }
+    },
+    "serving_bundle": [
+      "reports/thermo_desc_20261215T191558Z/model_thermo.joblib",
+      "data/processed/latest_thermo.joblib"
+    ]
+  },
+  "notes": [
+    "subsampled 20970 -> 3000 rows (max_rows=3000)",
+    "CLUSTERING: k-mer Jaccard clustering (k=3, J>=0.5) is NOT sequence identity. Clusters approximate a 30% identity cut and deliberately over-merge. Install MMseqs2 for exact identity."
+  ],
+  "wall_seconds": 25.2
+}

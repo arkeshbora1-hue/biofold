@@ -1,0 +1,88 @@
+{
+  "dataset": "meltome",
+  "calibration": {
+    "k": 3,
+    "n_sequences_sampled": 400,
+    "length_median": 369,
+    "identity_to_jaccard": [
+      {
+        "identity": 0.9,
+        "jaccard_mean": 0.5881,
+        "jaccard_p05": 0.5568,
+        "jaccard_median": 0.5875,
+        "jaccard_p95": 0.6167
+      },
+      {
+        "identity": 0.8,
+        "jaccard_mean": 0.3674,
+        "jaccard_p05": 0.3294,
+        "jaccard_median": 0.3688,
+        "jaccard_p95": 0.4001
+      },
+      {
+        "identity": 0.7,
+        "jaccard_mean": 0.2345,
+        "jaccard_p05": 0.1977,
+        "jaccard_median": 0.2357,
+        "jaccard_p95": 0.2713
+      },
+      {
+        "identity": 0.6,
+        "jaccard_mean": 0.1499,
+        "jaccard_p05": 0.1131,
+        "jaccard_median": 0.1493,
+        "jaccard_p95": 0.1856
+      },
+      {
+        "identity": 0.5,
+        "jaccard_mean": 0.0957,
+        "jaccard_p05": 0.0603,
+        "jaccard_median": 0.0964,
+        "jaccard_p95": 0.1284
+      },
+      {
+        "identity": 0.4,
+        "jaccard_mean": 0.0636,
+        "jaccard_p05": 0.0341,
+        "jaccard_median": 0.0626,
+        "jaccard_p95": 0.0941
+      },
+      {
+        "identity": 0.3,
+        "jaccard_mean": 0.0423,
+        "jaccard_p05": 0.0171,
+        "jaccard_median": 0.0412,
+        "jaccard_p95": 0.0715
+      },
+      {
+        "identity": 0.2,
+        "jaccard_mean": 0.0305,
+        "jaccard_p05": 0.007,
+        "jaccard_median": 0.0277,
+        "jaccard_p95": 0.062
+      },
+      {
+        "identity": 0.1,
+        "jaccard_mean": 0.0255,
+        "jaccard_p05": 0.0035,
+        "jaccard_median": 0.0235,
+        "jaccard_p95": 0.0516
+      }
+    ],
+    "unrelated_pair_background": {
+      "mean": 0.0341,
+      "p95": 0.06,
+      "max": 0.0922,
+      "n_pairs": 300
+    },
+    "method": "substitution-only mutation; Jaccard here is an UPPER bound for real homologues, which also carry indels"
+  },
+  "recommendation": {
+    "target_identity": 0.3,
+    "recommended_kmer_threshold": 0.0171,
+    "basis": "5th percentile Jaccard at identity 0.3",
+    "unrelated_background_p95": 0.06,
+    "separable": false,
+    "warning": "At 30% identity the Jaccard signal (0.0171) does not clear the unrelated-pair background (0.06). A k-mer threshold cannot express this cut: use MMseqs2 for an identity-based split."
+  }
+}

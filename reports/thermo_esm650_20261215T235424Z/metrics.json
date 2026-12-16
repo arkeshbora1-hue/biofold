@@ -1,0 +1,433 @@
+{
+  "run_id": "thermo_esm650_20261215T235424Z",
+  "config": {
+    "name": "esm650",
+    "tag": "esm650",
+    "seed": 0,
+    "deterministic": true,
+    "data": {
+      "max_len": 1024,
+      "max_rows": 0,
+      "cpu_max_rows": 4000
+    },
+    "split": {
+      "identity": 0.3,
+      "backend": "auto",
+      "kmer_k": 3,
+      "kmer_threshold": 0.2,
+      "frac": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "features": {
+      "dipeptides": true,
+      "esm": {
+        "enabled": true,
+        "model": "facebook/esm2_t33_650M_UR50D",
+        "pooling": "mean",
+        "max_len": 1022,
+        "batch_size": 8,
+        "device": "auto"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "timestamp_utc": "2026-12-15T23:54:24.396691+00:00",
+    "omp_num_threads": "1",
+    "deterministic_math": true,
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "Bio": "1.88",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "cuda_version": "12.8",
+    "git_commit": null
+  },
+  "scale_label": null,
+  "provenance": {
+    "device": {
+      "torch": "2.11.0+cu128",
+      "cuda": true,
+      "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "gpu_memory_gb": 8.55,
+      "compute_capability": "12.0"
+    },
+    "meltome": {
+      "source_url": "https://huggingface.co/datasets/hazemessam/meltome/resolve/main/mixed_split.csv",
+      "license": "AFL-3.0",
+      "citation": "Jarzab et al., Nature Methods 2020 (Meltome Atlas); Dallago et al., NeurIPS D&B 2021 (FLIP).",
+      "rows_downloaded": 27951,
+      "filters": [
+        {
+          "reason": "sequence contains non-standard residues (X/B/Z/U/O or empty)",
+          "rows_removed": 85
+        },
+        {
+          "reason": "sequence longer than 1024 residues",
+          "rows_removed": 2884
+        },
+        {
+          "reason": "duplicate sequences collapsed by mean Tm",
+          "rows_removed": 4012
+        }
+      ],
+      "rows_final": 20970,
+      "tm_mean_c": 51.526,
+      "tm_std_c": 10.983,
+      "tm_min_c": 27.58,
+      "tm_max_c": 98.994,
+      "length_median": 369,
+      "length_max": 1024
+    },
+    "split": {
+      "backend_requested": "auto",
+      "backend_used": "mmseqs",
+      "identity_threshold": 0.3,
+      "coverage": 0.8,
+      "n_sequences": 20970,
+      "identity_is_approximate": false,
+      "n_clusters": 14794,
+      "largest_cluster": 44,
+      "singleton_clusters": 11503,
+      "mean_cluster_size": 1.417,
+      "split_sizes_cluster": {
+        "train": 16776,
+        "test": 2097,
+        "val": 2097
+      },
+      "split_sizes_random": {
+        "train": 16776,
+        "val": 2097,
+        "test": 2097
+      },
+      "cluster_leakage_check": {
+        "clusters_spanning_multiple_cluster_splits": 0,
+        "must_be_zero": true,
+        "clusters_shattered_by_random_split": 1399,
+        "interpretation": "The first number must be 0. The second counts clusters the random split spread across train and test -- every one of those is a route for a near-duplicate of a test sequence to sit in training."
+      }
+    },
+    "descriptors": {
+      "shape": [
+        20970,
+        436
+      ],
+      "dipeptides": true
+    },
+    "esm": {
+      "model": "facebook/esm2_t33_650M_UR50D",
+      "dim": 1280,
+      "pooling": "mean",
+      "max_len": 1022,
+      "device": "cuda",
+      "n_sequences": 20970,
+      "truncated_sequences": 10,
+      "load_seconds": 12.2,
+      "embed_seconds": 2370.7,
+      "cache": "miss",
+      "oom_batch_splits": 0,
+      "final_batch_size": 8,
+      "frozen": true
+    }
+  },
+  "results": {
+    "by_split": {
+      "cluster": {
+        "gbm_descriptors": {
+          "model": "HistGradientBoostingRegressor(descriptors)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5053,
+            "spearman_p": 2.8256094575845648e-136,
+            "pearson_r": 0.7159,
+            "rmse": 7.6611,
+            "mae": 5.6579,
+            "r2": 0.5124,
+            "target_std": 10.9718,
+            "baseline_rmse_predict_mean": 10.9718
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.4579,
+            "spearman_p": 3.504697256908651e-109,
+            "pearson_r": 0.7076,
+            "rmse": 7.8453,
+            "mae": 5.8206,
+            "r2": 0.5006,
+            "target_std": 11.1013,
+            "baseline_rmse_predict_mean": 11.1013
+          }
+        },
+        "ridge_esm": {
+          "model": "Ridge(alpha=1000.0, esm)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.6226,
+            "spearman_p": 2.3161396686573153e-225,
+            "pearson_r": 0.8063,
+            "rmse": 6.4909,
+            "mae": 4.9057,
+            "r2": 0.65,
+            "target_std": 10.9718,
+            "baseline_rmse_predict_mean": 10.9718
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5898,
+            "spearman_p": 9.660269930528355e-197,
+            "pearson_r": 0.8013,
+            "rmse": 6.6419,
+            "mae": 5.0256,
+            "r2": 0.642,
+            "target_std": 11.1013,
+            "baseline_rmse_predict_mean": 11.1013
+          },
+          "alpha_search": [
+            {
+              "alpha": 0.1,
+              "val_spearman": 0.6088
+            },
+            {
+              "alpha": 1.0,
+              "val_spearman": 0.6089
+            },
+            {
+              "alpha": 10.0,
+              "val_spearman": 0.6095
+            },
+            {
+              "alpha": 100.0,
+              "val_spearman": 0.6143
+            },
+            {
+              "alpha": 1000.0,
+              "val_spearman": 0.6226
+            }
+          ]
+        },
+        "mlp_esm": {
+          "model": "MLPRegressor(esm)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.6184,
+            "spearman_p": 1.7262125919241772e-221,
+            "pearson_r": 0.8089,
+            "rmse": 6.5337,
+            "mae": 4.9431,
+            "r2": 0.6454,
+            "target_std": 10.9718,
+            "baseline_rmse_predict_mean": 10.9718
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5967,
+            "spearman_p": 1.7861335222533391e-202,
+            "pearson_r": 0.7986,
+            "rmse": 6.7788,
+            "mae": 5.1576,
+            "r2": 0.6271,
+            "target_std": 11.1013,
+            "baseline_rmse_predict_mean": 11.1013
+          }
+        },
+        "baseline_predict_train_mean": {
+          "model": "predict train mean",
+          "test": {
+            "n": 2097,
+            "constant_prediction": true,
+            "spearman_rho": 0.0,
+            "spearman_p": 0.0,
+            "pearson_r": 0.0,
+            "rmse": 11.1015,
+            "mae": 7.7886,
+            "r2": -0.0,
+            "target_std": 11.1013,
+            "baseline_rmse_predict_mean": 11.1013
+          }
+        },
+        "_split_sizes": {
+          "train": 16776,
+          "val": 2097,
+          "test": 2097
+        }
+      },
+      "random": {
+        "gbm_descriptors": {
+          "model": "HistGradientBoostingRegressor(descriptors)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5034,
+            "spearman_p": 3.7029557901033356e-135,
+            "pearson_r": 0.7246,
+            "rmse": 7.5511,
+            "mae": 5.5863,
+            "r2": 0.5248,
+            "target_std": 10.9538,
+            "baseline_rmse_predict_mean": 10.9538
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.4628,
+            "spearman_p": 8.17803143866173e-112,
+            "pearson_r": 0.7064,
+            "rmse": 7.3174,
+            "mae": 5.4092,
+            "r2": 0.4987,
+            "target_std": 10.3344,
+            "baseline_rmse_predict_mean": 10.3344
+          }
+        },
+        "ridge_esm": {
+          "model": "Ridge(alpha=1000.0, esm)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5981,
+            "spearman_p": 1.1263982066235025e-203,
+            "pearson_r": 0.7949,
+            "rmse": 6.6522,
+            "mae": 5.0661,
+            "r2": 0.6312,
+            "target_std": 10.9538,
+            "baseline_rmse_predict_mean": 10.9538
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5931,
+            "spearman_p": 1.793569108535168e-199,
+            "pearson_r": 0.7982,
+            "rmse": 6.2294,
+            "mae": 4.7085,
+            "r2": 0.6367,
+            "target_std": 10.3344,
+            "baseline_rmse_predict_mean": 10.3344
+          },
+          "alpha_search": [
+            {
+              "alpha": 0.1,
+              "val_spearman": 0.5786
+            },
+            {
+              "alpha": 1.0,
+              "val_spearman": 0.5787
+            },
+            {
+              "alpha": 10.0,
+              "val_spearman": 0.5795
+            },
+            {
+              "alpha": 100.0,
+              "val_spearman": 0.5853
+            },
+            {
+              "alpha": 1000.0,
+              "val_spearman": 0.5981
+            }
+          ]
+        },
+        "mlp_esm": {
+          "model": "MLPRegressor(esm)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.6022,
+            "spearman_p": 3.367806518498967e-207,
+            "pearson_r": 0.8022,
+            "rmse": 6.589,
+            "mae": 5.0363,
+            "r2": 0.6382,
+            "target_std": 10.9538,
+            "baseline_rmse_predict_mean": 10.9538
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.6081,
+            "spearman_p": 2.53254536426245e-212,
+            "pearson_r": 0.8028,
+            "rmse": 6.2053,
+            "mae": 4.723,
+            "r2": 0.6395,
+            "target_std": 10.3344,
+            "baseline_rmse_predict_mean": 10.3344
+          }
+        },
+        "baseline_predict_train_mean": {
+          "model": "predict train mean",
+          "test": {
+            "n": 2097,
+            "constant_prediction": true,
+            "spearman_rho": 0.0,
+            "spearman_p": 0.0,
+            "pearson_r": 0.0,
+            "rmse": 10.344,
+            "mae": 7.2442,
+            "r2": -0.0019,
+            "target_std": 10.3344,
+            "baseline_rmse_predict_mean": 10.3344
+          }
+        },
+        "_split_sizes": {
+          "train": 16776,
+          "val": 2097,
+          "test": 2097
+        }
+      }
+    },
+    "leakage_gap": {
+      "gbm_descriptors": {
+        "available": true,
+        "metric": "spearman_rho",
+        "cluster_split": 0.4579,
+        "random_split": 0.4628,
+        "gap": 0.0049,
+        "material_leakage": false,
+        "interpretation": "No material leakage detected (gap +0.005). The two splits agree, so for this dataset near-duplicate contamination is not what limits the score. Note this says nothing about leakage the clustering itself failed to catch -- check the clustering backend's effective_identity_estimate before concluding the split is clean."
+      },
+      "ridge_esm": {
+        "available": true,
+        "metric": "spearman_rho",
+        "cluster_split": 0.5898,
+        "random_split": 0.5931,
+        "gap": 0.0033,
+        "material_leakage": false,
+        "interpretation": "No material leakage detected (gap +0.003). The two splits agree, so for this dataset near-duplicate contamination is not what limits the score. Note this says nothing about leakage the clustering itself failed to catch -- check the clustering backend's effective_identity_estimate before concluding the split is clean."
+      },
+      "mlp_esm": {
+        "available": true,
+        "metric": "spearman_rho",
+        "cluster_split": 0.5967,
+        "random_split": 0.6081,
+        "gap": 0.0114,
+        "material_leakage": false,
+        "interpretation": "No material leakage detected (gap +0.011). The two splits agree, so for this dataset near-duplicate contamination is not what limits the score. Note this says nothing about leakage the clustering itself failed to catch -- check the clustering backend's effective_identity_estimate before concluding the split is clean."
+      }
+    },
+    "serving_bundle": [
+      "reports/thermo_esm650_20261215T235424Z/model_thermo.joblib",
+      "data/processed/latest_thermo.joblib"
+    ]
+  },
+  "notes": [
+    "10 sequences truncated at 1022 residues before embedding"
+  ],
+  "wall_seconds": 2660.4
+}

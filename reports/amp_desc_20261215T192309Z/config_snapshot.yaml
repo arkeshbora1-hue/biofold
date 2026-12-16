@@ -1,0 +1,22 @@
+name: amp_descriptors
+tag: desc
+seed: 0
+data:
+  neg_ratio: 1.0
+split:
+  identity: 0.3
+  backend: auto
+  kmer_k: 3
+  kmer_threshold: 0.2
+features:
+  esm:
+    enabled: false
+generation:
+  pop_size: 300
+  generations: 40
+  length_range:
+  - 12
+  - 45
+  filter_top_n: 300
+  vae:
+    enabled: false

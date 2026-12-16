@@ -1,0 +1,20 @@
+name: descriptors
+tag: desc
+seed: 0
+data:
+  max_len: 1024
+  max_rows: 0
+  cpu_max_rows: 4000
+split:
+  identity: 0.3
+  backend: auto
+  kmer_k: 3
+  kmer_threshold: 0.2
+  frac:
+  - 0.8
+  - 0.1
+  - 0.1
+features:
+  dipeptides: true
+  esm:
+    enabled: false

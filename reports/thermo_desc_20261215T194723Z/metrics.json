@@ -1,0 +1,244 @@
+{
+  "run_id": "thermo_desc_20261215T194723Z",
+  "config": {
+    "name": "descriptors",
+    "tag": "desc",
+    "seed": 0,
+    "deterministic": true,
+    "data": {
+      "max_len": 1024,
+      "max_rows": 0,
+      "cpu_max_rows": 4000
+    },
+    "split": {
+      "identity": 0.3,
+      "backend": "auto",
+      "kmer_k": 3,
+      "kmer_threshold": 0.2,
+      "frac": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "features": {
+      "dipeptides": true,
+      "esm": {
+        "enabled": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "timestamp_utc": "2026-12-15T19:47:23.267727+00:00",
+    "omp_num_threads": "1",
+    "deterministic_math": true,
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": null,
+    "transformers": null,
+    "Bio": "1.88",
+    "cuda_available": false,
+    "git_commit": null
+  },
+  "scale_label": null,
+  "provenance": {
+    "device": {
+      "torch": null,
+      "cuda": false,
+      "note": "torch not installed; ESM features unavailable"
+    },
+    "meltome": {
+      "source_url": "https://huggingface.co/datasets/hazemessam/meltome/resolve/main/mixed_split.csv",
+      "license": "AFL-3.0",
+      "citation": "Jarzab et al., Nature Methods 2020 (Meltome Atlas); Dallago et al., NeurIPS D&B 2021 (FLIP).",
+      "rows_downloaded": 27951,
+      "filters": [
+        {
+          "reason": "sequence contains non-standard residues (X/B/Z/U/O or empty)",
+          "rows_removed": 85
+        },
+        {
+          "reason": "sequence longer than 1024 residues",
+          "rows_removed": 2884
+        },
+        {
+          "reason": "duplicate sequences collapsed by mean Tm",
+          "rows_removed": 4012
+        }
+      ],
+      "rows_final": 20970,
+      "tm_mean_c": 51.526,
+      "tm_std_c": 10.983,
+      "tm_min_c": 27.58,
+      "tm_max_c": 98.994,
+      "length_median": 369,
+      "length_max": 1024
+    },
+    "split": {
+      "backend_requested": "auto",
+      "backend_used": "kmer-jaccard",
+      "identity_threshold": 0.3,
+      "coverage": 0.8,
+      "n_sequences": 20970,
+      "identity_is_approximate": true,
+      "kmer_k": 3,
+      "kmer_jaccard_threshold": 0.2,
+      "effective_identity_estimate": 0.7,
+      "understates_leakage": true,
+      "warning": "k-mer Jaccard clustering (k=3, J>=0.2) is NOT sequence identity. Measured calibration puts this threshold at an effective cut near 70% identity, not the requested 30%. A 30% cut is NOT achievable with k-mers on full-length proteins -- at that identity the signal falls below the unrelated-pair background (see reports/kmer_calibration_meltome_k3.json). Remote homologues therefore remain split across train and test, so metrics from this split are OPTIMISTIC. Install MMseqs2 for a true 30% identity split.",
+      "n_clusters": 20598,
+      "largest_cluster": 17,
+      "singleton_clusters": 20317,
+      "mean_cluster_size": 1.018,
+      "split_sizes_cluster": {
+        "train": 16776,
+        "val": 2097,
+        "test": 2097
+      },
+      "split_sizes_random": {
+        "train": 16776,
+        "val": 2097,
+        "test": 2097
+      },
+      "cluster_leakage_check": {
+        "clusters_spanning_multiple_cluster_splits": 0,
+        "must_be_zero": true,
+        "clusters_shattered_by_random_split": 107,
+        "interpretation": "The first number must be 0. The second counts clusters the random split spread across train and test -- every one of those is a route for a near-duplicate of a test sequence to sit in training."
+      }
+    },
+    "descriptors": {
+      "shape": [
+        20970,
+        436
+      ],
+      "dipeptides": true
+    }
+  },
+  "results": {
+    "by_split": {
+      "cluster": {
+        "gbm_descriptors": {
+          "model": "HistGradientBoostingRegressor(descriptors)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5125,
+            "spearman_p": 7.653164127293046e-141,
+            "pearson_r": 0.7357,
+            "rmse": 7.4791,
+            "mae": 5.5458,
+            "r2": 0.5406,
+            "target_std": 11.0352,
+            "baseline_rmse_predict_mean": 11.0352
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.4717,
+            "spearman_p": 1.2138812948390785e-116,
+            "pearson_r": 0.7219,
+            "rmse": 7.6455,
+            "mae": 5.6979,
+            "r2": 0.5197,
+            "target_std": 11.0319,
+            "baseline_rmse_predict_mean": 11.0319
+          }
+        },
+        "baseline_predict_train_mean": {
+          "model": "predict train mean",
+          "test": {
+            "n": 2097,
+            "constant_prediction": true,
+            "spearman_rho": 0.0,
+            "spearman_p": 0.0,
+            "pearson_r": 0.0,
+            "rmse": 11.0336,
+            "mae": 7.6884,
+            "r2": -0.0003,
+            "target_std": 11.0319,
+            "baseline_rmse_predict_mean": 11.0319
+          }
+        },
+        "_split_sizes": {
+          "train": 16776,
+          "val": 2097,
+          "test": 2097
+        }
+      },
+      "random": {
+        "gbm_descriptors": {
+          "model": "HistGradientBoostingRegressor(descriptors)",
+          "val": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.5034,
+            "spearman_p": 3.7029557901033356e-135,
+            "pearson_r": 0.7246,
+            "rmse": 7.5511,
+            "mae": 5.5863,
+            "r2": 0.5248,
+            "target_std": 10.9538,
+            "baseline_rmse_predict_mean": 10.9538
+          },
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": 0.4628,
+            "spearman_p": 8.17803143866173e-112,
+            "pearson_r": 0.7064,
+            "rmse": 7.3174,
+            "mae": 5.4092,
+            "r2": 0.4987,
+            "target_std": 10.3344,
+            "baseline_rmse_predict_mean": 10.3344
+          }
+        },
+        "baseline_predict_train_mean": {
+          "model": "predict train mean",
+          "test": {
+            "n": 2097,
+            "constant_prediction": false,
+            "spearman_rho": NaN,
+            "spearman_p": NaN,
+            "pearson_r": NaN,
+            "rmse": 10.344,
+            "mae": 7.2442,
+            "r2": -0.0019,
+            "target_std": 10.3344,
+            "baseline_rmse_predict_mean": 10.3344
+          }
+        },
+        "_split_sizes": {
+          "train": 16776,
+          "val": 2097,
+          "test": 2097
+        }
+      }
+    },
+    "leakage_gap": {
+      "gbm_descriptors": {
+        "available": true,
+        "metric": "spearman_rho",
+        "cluster_split": 0.4717,
+        "random_split": 0.4628,
+        "gap": -0.0089,
+        "material_leakage": false,
+        "interpretation": "No material leakage detected (gap -0.009). The two splits agree, so for this dataset near-duplicate contamination is not what limits the score. Note this says nothing about leakage the clustering itself failed to catch -- check the clustering backend's effective_identity_estimate before concluding the split is clean."
+      }
+    },
+    "serving_bundle": [
+      "reports/thermo_desc_20261215T194723Z/model_thermo.joblib",
+      "data/processed/latest_thermo.joblib"
+    ]
+  },
+  "notes": [
+    "CLUSTERING: k-mer Jaccard clustering (k=3, J>=0.2) is NOT sequence identity. Measured calibration puts this threshold at an effective cut near 70% identity, not the requested 30%. A 30% cut is NOT achievable with k-mers on full-length proteins -- at that identity the signal falls below the unrelated-pair background (see reports/kmer_calibration_meltome_k3.json). Remote homologues therefore remain split across train and test, so metrics from this split are OPTIMISTIC. Install MMseqs2 for a true 30% identity split."
+  ],
+  "wall_seconds": 130.1
+}
