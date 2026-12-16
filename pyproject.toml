@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biofold"
+version = "0.1.0"
+description = "Protein thermostability prediction, AMP design, and a browser structure explorer"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    # Validated implementations of isoelectric point, the Guruprasad instability
+    # index (a 400-cell DIWV table), aromaticity and GRAVY. Used deliberately
+    # instead of re-typing those tables by hand.
+    "biopython>=1.83",
+]
+
+[project.optional-dependencies]
+# Installed separately -- torch wheel index depends on the CUDA build.
+# See README "Install" for the exact command on this machine.
+plm = ["torch>=2.2", "transformers>=4.38", "safetensors>=0.4"]
+gbm = ["lightgbm>=4.3"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

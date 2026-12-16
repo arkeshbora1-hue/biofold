@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# What this repo does and does not carry.
+#
+# Committed: source, configs, tests, the web app, and the *evidence* from real
+# runs -- metrics.json, config_snapshot.yaml, the candidate CSV, the k-mer
+# calibration JSONs. Those are small, and the README cites them by path, so a
+# reader can check every number against the run that produced it.
+#
+# Not committed: anything re-creatable (datasets, embeddings, model weights,
+# virtualenv) and anything whose redistribution terms are not ours to grant
+# (the MMseqs2 binary, the source datasets). All of it is fetched or rebuilt by
+# the pipeline; see README "Install" and "Run".
+# ---------------------------------------------------------------------------
+
+# Virtualenv -- 4.9 GB here, almost all of it CUDA DLLs.
+.venv/
+venv/
+env/
+
+# Datasets. Re-downloaded by biofold.data.meltome / biofold.data.amp, which
+# verify the URL and record provenance. Meltome is AFL-3.0 and DRAMP 3.0 has its
+# own terms; we link to them rather than redistribute.
+data/raw/
+data/processed/
+data/cache/
+
+# Frozen-embedding caches and model weights. Reproducible from a seeded run.
+*.npy
+*.pt
+*.safetensors
+*.joblib
+
+# MMseqs2 is GPL-3.0. We call the binary; we do not ship it. The README gives
+# the release, size and SHA-256 so you can fetch the identical build.
+tools/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Hugging Face cache, if someone points it at the project
+.cache/
