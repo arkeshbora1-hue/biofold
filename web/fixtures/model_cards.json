@@ -1,0 +1,88 @@
+{
+  "generated_from": [
+    "thermo_esm650_20261216T004955Z",
+    "amp_esm_20261216T005443Z"
+  ],
+  "intro": "Held-out scores from runs on one machine. The cluster split holds out whole sequence-identity clusters, so no test sequence has a near-duplicate in training; the random split is shown only to expose the gap.",
+  "tasks": [
+    {
+      "task": "Thermostability \u2014 Spearman \u03c1 on held-out melting temperature",
+      "run_id": "thermo_esm650_20261216T004955Z",
+      "metric_label": "cluster split (\u03c1)",
+      "rows": [
+        {
+          "features": "ESM-2 650M",
+          "model": "Ridge",
+          "cluster": 0.6169,
+          "random": 0.5931,
+          "best": true
+        },
+        {
+          "features": "ESM-2 650M",
+          "model": "MLP",
+          "cluster": 0.5911,
+          "random": 0.6081,
+          "best": false
+        },
+        {
+          "features": "descriptors",
+          "model": "HistGradientBoosting",
+          "cluster": 0.4499,
+          "random": 0.4628,
+          "best": false
+        },
+        {
+          "features": "\u2014",
+          "model": "predict train mean",
+          "cluster": 0.0,
+          "random": 0.0,
+          "best": false
+        }
+      ],
+      "note": "20,970 proteins, 14,794 MMseqs2 clusters at 30% identity, largest 44. Model chosen on validation, never on test. Baseline predicts the training mean, which is \u03c1 = 0 by construction."
+    },
+    {
+      "task": "Antimicrobial peptide \u2014 PR-AUC on held-out peptides",
+      "run_id": "amp_esm_20261216T005443Z",
+      "metric_label": "cluster split (PR-AUC)",
+      "rows": [
+        {
+          "features": "descriptors",
+          "model": "MLP",
+          "cluster": 0.955,
+          "random": 0.9662,
+          "best": true
+        },
+        {
+          "features": "descriptors",
+          "model": "HistGradientBoosting",
+          "cluster": 0.953,
+          "random": 0.9685,
+          "best": false
+        },
+        {
+          "features": "ESM-2 650M",
+          "model": "MLP",
+          "cluster": 0.9497,
+          "random": 0.9622,
+          "best": false
+        },
+        {
+          "features": "ESM-2 650M",
+          "model": "Logistic",
+          "cluster": 0.9378,
+          "random": 0.9518,
+          "best": false
+        },
+        {
+          "features": "descriptors",
+          "model": "Logistic",
+          "cluster": 0.9081,
+          "random": 0.9323,
+          "best": false
+        }
+      ],
+      "note": "17,032 peptides, 50/50 positives to negatives, 12,205 clusters. Negatives are proteins merely lacking an antimicrobial annotation, so precision against real non-AMPs is unknown."
+    }
+  ]
+}

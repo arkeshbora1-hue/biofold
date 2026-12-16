@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!-- biofold studio: the whole project in one page.
+
+     Four tabs over one sequence. Predict computes six descriptors in the
+     browser and, when the local API is up, adds a melting temperature and an
+     AMP probability. Design lists the generated peptide candidates with a
+     helical wheel. Explore pulls real structures from RCSB, the AlphaFold DB
+     and UniProt and renders them with 3Dmol.js. Models shows the held-out
+     scores, read from the run artefacts rather than typed in here.
+
+     Everything except the two model predictions works with no server at all,
+     which is why the page is publishable to GitHub Pages as it stands.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>biofold — protein thermostability, AMP design, structure explorer</title>
+<meta name="description" content="Interactive front end for the biofold pipeline: thermostability regression, antimicrobial peptide design, and an in-browser protein structure explorer. Descriptors compute live; model predictions come from a local FastAPI service." />
+<link rel="stylesheet" href="./css/studio.css" />
+<!-- 3Dmol.js is a UMD bundle, not an ES module, so it loads as a classic script.
+     Verified: HTTP 200, 537,792 bytes from jsdelivr. -->
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2/build/3Dmol-min.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="name">bio<b>fold</b></span>
+      <small>thermostability · peptide design · structure</small>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" data-tab="predict" role="tab" aria-selected="true">Predict</button>
+      <button type="button" data-tab="design"  role="tab" aria-selected="false">Design</button>
+      <button type="button" data-tab="explore" role="tab" aria-selected="false">Explore</button>
+      <button type="button" data-tab="models"  role="tab" aria-selected="false">Models</button>
+    </nav>
+    <div class="status">
+      <span class="dot" id="api-dot"></span><span id="api-text">checking…</span>
+    </div>
+  </header>
+
+  <!-- ===================================================== PREDICT ===== -->
+  <section class="pane on" data-pane="predict" role="tabpanel">
+    <div class="grid">
+      <div>
+
+        <section class="card">
+          <h2>Sequence</h2>
+          <textarea id="seq" spellcheck="false" aria-label="Amino acid sequence"
+                    placeholder="Paste a one-letter amino-acid sequence…"></textarea>
+          <p class="hint" id="seq-note"></p>
+          <div class="row">
+            <button class="btn chip" type="button" data-seq="GIGKFLHSAKKFGKAFVGEIMNS">magainin-2</button>
+            <button class="btn chip" type="button" data-seq="KWKLFKKIEKVGQNIRDGIIKAGPAVAVVGQATQIAK">cecropin-like</button>
+            <button class="btn chip" type="button" data-seq="ILPWKWPWWPWRR">indolicidin</button>
+            <button class="btn chip" type="button" data-seq="MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR">haemoglobin α</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Descriptors <span class="q">— computed in your browser, live</span></h2>
+          <div id="descriptors"></div>
+          <p class="hint">
+            Closed-form functions of the sequence, identical to
+            <code>features/descriptors.py</code>. Green means inside the designer's
+            accepted range, red means outside. Two of the pipeline's eight filters
+            cannot be reproduced here honestly: the hemolysis proxy is a Python-side
+            heuristic, and novelty needs all 8,516 training peptides.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Per-residue saliency</h2>
+          <div class="ribbon" id="p-ribbon"></div>
+          <div class="scale" id="p-scale"></div>
+          <p class="hint" id="sal-note">Run a prediction to populate this.</p>
+        </section>
+
+      </div>
+
+      <aside>
+        <section class="card">
+          <h2>Model output</h2>
+          <button class="btn primary" type="button" id="predict-btn" style="width:100%">Run prediction</button>
+          <p class="hint" id="predict-status" style="min-height:18px"></p>
+
+          <div style="margin-top:14px">
+            <div class="readout">
+              <span class="big muted" id="tm-value">—</span>
+              <span class="unit">°C &nbsp;melting temp.</span>
+            </div>
+            <p class="hint" style="margin-top:2px">model: <code id="tm-model">—</code></p>
+          </div>
+
+          <div style="margin-top:18px">
+            <div class="readout">
+              <span class="big muted" id="amp-value">—</span>
+              <span class="unit">P(antimicrobial)</span>
+            </div>
+            <p class="hint" style="margin-top:2px">model: <code id="amp-model">—</code></p>
+          </div>
+
+          <div class="note" id="predict-warning" hidden>
+            <span></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>What the model says about itself</h2>
+          <ul class="caveats" id="caveats">
+            <li>Run a prediction to see the caveats the API attaches to every response.</li>
+          </ul>
+        </section>
+
+        <div class="note hard">
+          <span><b>Not for clinical, diagnostic or therapeutic use.</b>
+          Peptide candidates are unvalidated model output. Nothing in this project
+          has been synthesised or assayed.</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====================================================== DESIGN ===== -->
+  <section class="pane" data-pane="design" role="tabpanel">
+    <div class="note hard" id="design-caveat">
+      <span><b>Computational hypotheses, not validated antimicrobials.</b>
+      Loading…</span>
+    </div>
+
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>Designed peptides <span class="q" id="design-count"></span></h2>
+          <div class="row" style="margin:0 0 12px">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">all</button>
+            <button class="chip" type="button" data-filter="evolutionary" aria-pressed="false">evolutionary</button>
+            <button class="chip" type="button" data-filter="vae" aria-pressed="false">VAE</button>
+            <span style="flex:1"></span>
+            <label class="hint" for="sort-by" style="margin:0">sort</label>
+            <select id="sort-by" style="width:auto;background:var(--bg-input);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-family:var(--mono);font-size:12px">
+              <option value="rank">rank</option>
+              <option value="classifier_score">classifier score</option>
+              <option value="max_identity_to_training">novelty (identity ↑)</option>
+              <option value="net_charge">net charge</option>
+              <option value="length">length</option>
+              <option value="hemolysis_proxy_UNVALIDATED">hemolysis proxy</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto">
+            <table id="cand-table">
+              <thead><tr>
+                <th>#</th><th>sequence</th><th>from</th>
+                <th class="num">score</th><th class="num">charge</th>
+                <th class="num">GRAVY</th><th class="num">len</th>
+                <th class="num">id→train</th><th class="num">hemolysis*</th>
+              </tr></thead>
+              <tbody id="cand-rows"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            * hemolysis is an <b>unvalidated hand-weighted heuristic</b>, not a
+            trained toxicity predictor. “id→train” is the highest identity to any
+            training peptide — lower is more novel. Click a row to load it into
+            Predict.
+          </p>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card">
+          <h2>Helical wheel <span class="q">— amphipathicity</span></h2>
+          <div id="wheel" style="display:grid;place-items:center"></div>
+          <p class="hint" style="text-align:center;font-family:var(--mono);color:var(--ink);word-break:break-all" id="wheel-seq"></p>
+          <div id="wheel-stats"></div>
+          <p class="hint">
+            Residues placed 100° apart, as an α-helix advances; warm = hydrophobic
+            (Kyte–Doolittle &gt; 0), blue = strongly hydrophilic. The teal arrow is
+            the hydrophobic moment — a long arrow means the hydrophobic residues
+            gather on one face, which is what lets a peptide sit in a membrane.
+          </p>
+          <p class="hint">
+            The two μH values differ on purpose: the wheel sums the <b>whole
+            peptide</b> (that is what is drawn), while the pipeline reports the
+            <b>maximum over sliding 11-residue windows</b>, the Eisenberg
+            convention, which finds the most amphipathic stretch and is normally
+            larger. Both use Kyte–Doolittle, so neither is comparable to
+            published μH figures.
+          </p>
+          <p class="hint">
+            <b>This is a projection, not a structure prediction.</b> Designed
+            peptides are in no structure database, and the public keyless folding
+            API this would otherwise call (ESM Atlas
+            <code>foldSequence</code>) now returns <code>410 Gone</code>. Rather
+            than invent coordinates, the page shows geometry that is exact.
+          </p>
+          <p class="hint">Nearest training peptide: <code id="wheel-nearest">—</code></p>
+          <button class="btn" type="button" id="wheel-predict" style="width:100%">Open in Predict</button>
+        </section>
+
+        <section class="card">
+          <h2>How these were made</h2>
+          <p class="hint">
+            Two generators ran independently and were scored by the AMP
+            classifier, then passed through eight filters (length, net charge,
+            GRAVY, hydrophobic fraction, cysteine count, homopolymer run,
+            hemolysis proxy, and novelty against all 8,516 training peptides).
+            Survivors were de-duplicated so no two reported peptides exceed 60%
+            mutual identity.
+          </p>
+          <div id="gen-stats" style="margin-top:12px"></div>
+        </section>
+        <section class="card">
+          <h2>Design your own</h2>
+          <p class="hint">
+            Paste a sequence in <b>Predict</b> to run the same filter ranges
+            live in your browser. Generating new candidates needs the Python
+            pipeline:
+          </p>
+          <p class="hint"><code>python -m biofold.train.amp --config configs/amp_esm.yaml</code></p>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================== EXPLORE ===== -->
+  <section class="pane" data-pane="explore" role="tabpanel">
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>Structure</h2>
+          <form id="explore-form" autocomplete="off">
+            <input id="query" type="text"
+                   placeholder="PDB ID (1CRN), UniProt accession (P69905), or paste a sequence"
+                   aria-label="PDB ID, UniProt accession, or sequence" />
+            <div class="row">
+              <button class="btn primary" type="submit">Load</button>
+              <button class="btn chip" type="button" data-example="1CRN">1CRN</button>
+              <button class="btn chip" type="button" data-example="P69905">P69905</button>
+              <button class="btn chip" type="button" data-example="4HHB">4HHB</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="viewer-shell">
+          <div id="viewer"></div>
+          <div class="viewer-note" id="viewer-note">
+            <div>
+              <strong>Nothing loaded</strong>
+              <span>Structures come from RCSB; UniProt accessions resolve to the latest AlphaFold model.</span>
+            </div>
+          </div>
+        </div>
+        <div class="scale" id="e-scale"></div>
+      </div>
+
+      <aside>
+        <section class="card">
+          <h2>Colouring</h2>
+          <select id="scheme" aria-label="Per-residue colour scheme"></select>
+          <p class="hint">
+            Saliency is only available after a prediction, and only for the
+            descriptor-feature model.
+          </p>
+        </section>
+        <section class="card">
+          <h2>Entry</h2>
+          <div id="entry-info"><p class="hint">Nothing loaded.</p></div>
+        </section>
+        <section class="card">
+          <h2>Also available</h2>
+          <p class="hint">
+            The original explorer-only page is kept at
+            <a href="./explorer.html">explorer.html</a> — same data sources, a
+            viewer-first layout.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====================================================== MODELS ===== -->
+  <section class="pane" data-pane="models" role="tabpanel">
+    <p class="hint" id="cards-intro" style="margin-bottom:16px"></p>
+    <div id="cards"></div>
+    <div class="note">
+      <span>Every figure is read from <code>reports/&lt;run_id&gt;/metrics.json</code>,
+      generated by a real run on one machine. The <b>cluster split</b> column is the
+      honest one: whole sequence-identity clusters are held out, so a test sequence
+      has no near-duplicate in training. The random-split column is kept only to
+      show the gap.</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Data: <a href="https://www.rcsb.org/">RCSB PDB</a>,
+    <a href="https://alphafold.ebi.ac.uk/">AlphaFold DB</a>,
+    <a href="https://www.uniprot.org/">UniProt</a>,
+    Meltome (AFL-3.0), DRAMP 3.0. Rendering by
+    <a href="https://3dmol.csb.pitt.edu/">3Dmol.js</a>.
+    Clustering by <a href="https://github.com/soedinglab/MMseqs2">MMseqs2</a>.
+    No analytics, no cookies, no API keys.
+  </footer>
+</div>
+
+<script type="module" src="./js/studio.js"></script>
+<script>
+  // Browsers refuse type="module" over file:// (the module fetch has a null
+  // origin and fails CORS), so the page would sit there silently dead. Say what
+  // to do instead of failing quietly.
+  setTimeout(function () {
+    if (window.__biofoldBooted) return;
+    var n = document.getElementById('seq-note');
+    if (!n) return;
+    n.textContent = location.protocol === 'file:'
+      ? 'This page is open over file://, where browsers block ES modules. Run "python -m http.server 8080" inside web/ and open http://localhost:8080/ instead.'
+      : 'The application scripts did not load — check the browser console.';
+    n.style.color = '#e8697d';
+  }, 1500);
+</script>
+</body>
+</html>

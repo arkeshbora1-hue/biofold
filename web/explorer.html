@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- biofold explorer: the original structure-only page, kept deliberately.
+
+     This is the viewer-first layout that came before the four-tab studio in
+     index.html: one large structure canvas, the input and colouring controls
+     beside it, and no prediction or design surface. It shares every module
+     with the studio (sources.js, structure.js, palettes.js), so it stays
+     useful as a minimal harness for the viewer alone -- handy when something
+     looks wrong and the question is whether the studio or the viewer caused
+     it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BioFold — protein structure explorer</title>
+  <meta name="description" content="Static browser-based protein structure explorer: RCSB and AlphaFold models with per-residue coloring." />
+  <link rel="stylesheet" href="./css/app.css" />
+  <!-- 3Dmol.js is a UMD bundle, not an ES module: loaded as a classic script.
+       Verified 2026-12-15: HTTP 200, application/javascript, 537792 bytes. -->
+  <script src="https://cdn.jsdelivr.net/npm/3dmol@2/build/3Dmol-min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">Bio<span>Fold</span></div>
+    <form class="input-group" id="query-form" autocomplete="off">
+      <input id="query" type="text" placeholder="PDB ID (1CRN), UniProt accession (P69905), or paste a sequence"
+             aria-label="PDB ID, UniProt accession, or amino-acid sequence" />
+      <button class="btn btn-primary" type="submit" id="load-btn">Load</button>
+    </form>
+    <div class="examples">
+      <span>Try:</span>
+      <button class="chip" type="button" data-example="1CRN">1CRN</button>
+      <button class="chip" type="button" data-example="P69905">P69905</button>
+      <button class="chip" type="button" data-example="4HHB">4HHB</button>
+    </div>
+  </header>
+
+  <div class="banner banner-amber" id="api-banner" role="status" hidden>
+    <span id="api-banner-text"></span>
+    <button class="banner-close" type="button" aria-label="Dismiss" data-close="api-banner">&times;</button>
+  </div>
+  <div class="banner banner-error" id="error-banner" role="alert" hidden>
+    <span id="error-banner-text"></span>
+    <button class="banner-close" type="button" aria-label="Dismiss" data-close="error-banner">&times;</button>
+  </div>
+
+  <main class="main">
+
+    <section class="stage">
+      <div class="viewer-wrap">
+        <div id="viewer"></div>
+        <div class="viewer-overlay" id="viewer-overlay" hidden></div>
+        <div class="viewer-empty" id="viewer-empty">
+          <p><strong>Enter a PDB ID, a UniProt accession, or paste a sequence.</strong></p>
+          <p class="muted">Structures come from RCSB; UniProt accessions resolve to the latest AlphaFold model.</p>
+        </div>
+        <div class="spinner" id="spinner" hidden>Loading…</div>
+      </div>
+
+      <section class="ribbon-section" aria-labelledby="ribbon-title">
+        <div class="ribbon-head">
+          <h2 id="ribbon-title">Sequence</h2>
+          <span class="ribbon-hint">Click a residue to zoom the 3D view to it. Scroll sideways for long chains.</span>
+        </div>
+        <div class="ribbon-scroll" id="ribbon"></div>
+      </section>
+    </section>
+
+    <aside class="side">
+
+      <section class="panel">
+        <h2>Representation</h2>
+        <div class="seg" id="rep-seg" role="group" aria-label="Representation">
+          <button type="button" data-rep="cartoon" aria-pressed="true">cartoon</button>
+          <button type="button" data-rep="surface" aria-pressed="false">surface</button>
+          <button type="button" data-rep="stick" aria-pressed="false">stick</button>
+          <button type="button" data-rep="sphere" aria-pressed="false">sphere</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Coloring</h2>
+        <div class="field">
+          <label for="scheme">Per-residue scheme</label>
+          <select id="scheme"></select>
+        </div>
+        <div class="legend" id="legend" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Entry</h2>
+        <div id="entry-info"><p class="muted">Nothing loaded.</p></div>
+      </section>
+
+      <section class="panel">
+        <h2>Predict</h2>
+        <button class="btn" type="button" id="predict-btn" disabled>Run prediction</button>
+        <p class="muted" id="predict-hint" style="margin-top:8px">
+          POSTs the loaded sequence to the local FastAPI service.
+        </p>
+        <div id="predict-results"></div>
+      </section>
+
+      <div class="footer">
+        Data: RCSB PDB, AlphaFold DB (EMBL-EBI), UniProt. Rendering by 3Dmol.js.
+        No analytics, no cookies, no keys.
+      </div>
+
+    </aside>
+  </main>
+</div>
+
+<div id="tooltip" role="tooltip" hidden></div>
+
+<script type="module" src="./js/app.js"></script>
+<script>
+  // Most browsers refuse to load type="module" scripts over file:// (the module
+  // fetch has a null origin and fails the CORS check), so the app would sit
+  // there silently dead. Detect that and say what to do instead of failing quietly.
+  setTimeout(function () {
+    if (window.__biofoldBooted) return;
+    var b = document.getElementById('error-banner');
+    var t = document.getElementById('error-banner-text');
+    if (!b || !t) return;
+    t.textContent =
+      location.protocol === 'file:'
+        ? 'This page is open over file://, where browsers block ES module scripts. ' +
+          'Run "python -m http.server 8000" in the web/ folder and open ' +
+          'http://localhost:8000/ instead.'
+        : 'The application scripts did not load. Check the browser console.';
+    b.hidden = false;
+  }, 1500);
+</script>
+</body>
+</html>
