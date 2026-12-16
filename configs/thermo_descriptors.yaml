@@ -1,0 +1,26 @@
+# Descriptor-only thermostability run. No torch, no downloads beyond the 16 MB CSV.
+# This is the config to run first -- it establishes the baseline every ESM number
+# has to beat, and it finishes in minutes on CPU.
+name: descriptors
+tag: desc
+seed: 0
+# Pin math to one thread so the same seed gives the same numbers. Costs wall
+# time; required for any figure that gets compared or reported.
+deterministic: true
+
+data:
+  max_len: 1024
+  max_rows: 0        # 0 = use everything
+  cpu_max_rows: 4000 # only applied when ESM is on and no GPU is present
+
+split:
+  identity: 0.30
+  backend: auto      # mmseqs -> cd-hit -> kmer-jaccard
+  kmer_k: 3
+  kmer_threshold: 0.20   # measured, not guessed -- see reports/kmer_calibration_*.json
+  frac: [0.8, 0.1, 0.1]
+
+features:
+  dipeptides: true
+  esm:
+    enabled: false

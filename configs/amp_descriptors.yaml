@@ -1,0 +1,39 @@
+# AMP classifier + designer, descriptors only. No torch required.
+# The VAE generator needs torch, so this config runs the evolutionary designer
+# alone and the run metadata records that the VAE was skipped.
+name: amp_descriptors
+tag: desc
+seed: 0
+# Pin math to one thread so the same seed gives the same numbers. Costs wall
+# time; required for any figure that gets compared or reported.
+deterministic: true
+
+data:
+  neg_ratio: 1.0
+
+split:
+  identity: 0.30
+  backend: auto
+  kmer_k: 3
+  kmer_threshold: 0.20   # measured -- see reports/kmer_calibration_amp_k3.json
+
+features:
+  esm:
+    enabled: false
+
+generation:
+  pop_size: 300
+  generations: 40
+  length_range: [12, 45]
+  filter_top_n: 300
+  # Novelty is part of the fitness, not just a post-hoc filter -- see the note in
+  # biofold/train/amp.py. novelty_floor hard-gates candidates that reuse too much
+  # training k-mer content; novelty_weight is the smooth bonus above the floor.
+  novelty_k: 4
+  novelty_floor: 0.35
+  novelty_weight: 1.0
+  # Reject a candidate too close to one already selected, so the reported set
+  # is distinct hypotheses rather than variants of one peptide.
+  max_mutual_identity: 0.6
+  vae:
+    enabled: false

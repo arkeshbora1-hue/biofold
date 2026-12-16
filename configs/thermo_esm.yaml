@@ -1,0 +1,39 @@
+# ESM-2 thermostability run.
+#
+# model: swap to a smaller checkpoint if the 650M weights are too large for your
+# machine. Smaller models cost accuracy but the pipeline is identical:
+#   facebook/esm2_t6_8M_UR50D     ~31 MB   dim 320
+#   facebook/esm2_t12_35M_UR50D  ~136 MB   dim 480
+#   facebook/esm2_t30_150M_UR50D ~598 MB   dim 640
+#   facebook/esm2_t33_650M_UR50D  ~2.6 GB  dim 1280   <- default
+#
+# batch_size 8 at max_len 1022 is sized for an 8 GB GPU. Raise it on more memory;
+# drop it to 2 on CPU.
+name: esm650
+tag: esm650
+seed: 0
+# Pin math to one thread so the same seed gives the same numbers. Costs wall
+# time; required for any figure that gets compared or reported.
+deterministic: true
+
+data:
+  max_len: 1024
+  max_rows: 0
+  cpu_max_rows: 4000
+
+split:
+  identity: 0.30
+  backend: auto
+  kmer_k: 3
+  kmer_threshold: 0.20   # measured, not guessed -- see reports/kmer_calibration_*.json
+  frac: [0.8, 0.1, 0.1]
+
+features:
+  dipeptides: true
+  esm:
+    enabled: true
+    model: facebook/esm2_t33_650M_UR50D
+    pooling: mean
+    max_len: 1022
+    batch_size: 8
+    device: auto
